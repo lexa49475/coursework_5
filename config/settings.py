@@ -27,6 +27,8 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "django_celery_beat",
     "corsheaders",
+    "habits",
+    "telegram",
 ]
 
 AUTH_USER_MODEL = "users.User"
