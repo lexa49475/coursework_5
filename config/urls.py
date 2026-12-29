@@ -17,6 +17,7 @@ urlpatterns = [
     path("redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
     path("api/", include("users.urls")),
     path("api/", include("habits.urls")),
+    path("api/", include("telegram.urls")),
 ]
 
 if settings.DEBUG:
