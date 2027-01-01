@@ -3,7 +3,7 @@ from rest_framework import serializers
 from telegram.models import TelegramChat
 
 
-class TelegramChatSerializer(serializers.ModelSerializer):
+class TelegramChatSerializer(serializers.Serializer):
     chat_id = serializers.IntegerField()
 
     def validate_chat_id(self, value):

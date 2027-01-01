@@ -1,0 +1,12 @@
+[run]
+source =
+    habits
+    telegram
+    users
+omit =
+    */migrations/*
+    */tests.py
+
+[report]
+show_missing = True
+fail_under = 80

@@ -7,23 +7,20 @@ from telegram.models import TelegramChat
 from telegram.serializers import TelegramChatSerializer
 
 
-@extend_schema(
-    request=TelegramChatSerializer,
-    responses=TelegramChatSerializer
-)
+@extend_schema(request=TelegramChatSerializer, responses=TelegramChatSerializer)
 class TelegramLinkAPIView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         serializer = TelegramChatSerializer(
             data=request.data,
-            context={'request': request},
+            context={"request": request},
         )
         serializer.is_valid(raise_exception=True)
 
         chat, created = TelegramChat.objects.update_or_create(
             user=request.user,
-            defaults={"chat_id": serializer.validated_data['chat_id']},
+            defaults={"chat_id": serializer.validated_data["chat_id"]},
         )
 
         return Response(

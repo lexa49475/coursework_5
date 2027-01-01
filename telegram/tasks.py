@@ -32,19 +32,14 @@ def send_habit_reminder():
         if ReminderLog.objects.filter(habit=habit, date=today).exists():
             continue
 
-        last_log = (
-            ReminderLog.objects.filter(habit=habit)
-            .order_by("-date")
-            .first()
-        )
+        last_log = ReminderLog.objects.filter(habit=habit).order_by("-date").first()
         if last_log and (today - last_log.date).days < habit.periodicity:
             continue
 
         try:
             send_telegram_message(
                 habit.user.telegram_chat.chat_id,
-                f"Пора выполнить привычку: {habit.action}. "
-                f"Место: {habit.place}.",
+                f"Пора выполнить привычку: {habit.action}. " f"Место: {habit.place}.",
             )
         except Exception:
             logger.exception("Не удалось отправить напоминание")

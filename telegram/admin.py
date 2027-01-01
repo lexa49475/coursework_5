@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from telegram.models import TelegramChat, ReminderLog
+from telegram.models import ReminderLog, TelegramChat
 
 
 @admin.register(TelegramChat)
@@ -14,9 +14,8 @@ class TelegramChatAdmin(admin.ModelAdmin):
         "user__email",
         "chat_id",
     )
-    raw_id_fields = (
-        "user",
-    )
+    raw_id_fields = ("user",)
+
 
 @admin.register(ReminderLog)
 class ReminderLogAdmin(admin.ModelAdmin):
@@ -25,9 +24,5 @@ class ReminderLogAdmin(admin.ModelAdmin):
         "habit",
         "date",
     )
-    list_filter = (
-        "date",
-    )
-    raw_id_fields = (
-        "habit",
-    )
+    list_filter = ("date",)
+    raw_id_fields = ("habit",)
