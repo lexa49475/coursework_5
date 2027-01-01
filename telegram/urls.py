@@ -1,3 +1,5 @@
+"""Маршруты Telegram-привязки."""
+
 from django.urls import path
 
 from telegram.views import TelegramLinkAPIView

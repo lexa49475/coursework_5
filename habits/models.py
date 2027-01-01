@@ -1,3 +1,5 @@
+"""Модели привычек."""
+
 from django.conf import settings
 from django.db import models
 
@@ -11,6 +13,8 @@ from habits.validators import (
 
 
 class Habit(models.Model):
+    """Привычка пользователя."""
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -65,6 +69,7 @@ class Habit(models.Model):
         verbose_name_plural = "Привычки"
 
     def clean(self):
+        """Применяет все правила привычки."""
         validate_reward_and_related(self)
         validate_duration(self)
         validate_related_habit(self)

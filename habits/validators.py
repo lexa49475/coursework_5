@@ -1,3 +1,5 @@
+"""Проверки бизнес-правил привычки."""
+
 from django.core.exceptions import ValidationError
 
 

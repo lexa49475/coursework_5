@@ -1,3 +1,5 @@
+"""Сериализация и регистрация пользователей."""
+
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
@@ -5,6 +7,8 @@ User = get_user_model()
 
 
 class UserSerializer(serializers.ModelSerializer):
+    """Сериализатор регистрации и изменения пользователя."""
+
     password = serializers.CharField(
         write_only=True,
         required=False,
@@ -27,6 +31,7 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "date_joined"]
 
     def validate_email(self, value):
+        """Проверяет email без учёта регистра."""
         email = value.lower()
         queryset = User.objects.filter(email__iexact=email)
         if self.instance is not None:
@@ -38,6 +43,7 @@ class UserSerializer(serializers.ModelSerializer):
         return email
 
     def validate(self, attrs):
+        """Требует пароль при регистрации."""
         if self.instance is None and not attrs.get("password"):
             raise serializers.ValidationError(
                 {"password": "Пароль обязателен при регистрации."}

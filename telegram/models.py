@@ -1,8 +1,12 @@
+"""Модели Telegram-чатов и журнала напоминаний."""
+
 from django.conf import settings
 from django.db import models
 
 
 class TelegramChat(models.Model):
+    """Telegram-чат, привязанный к пользователю."""
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -23,6 +27,8 @@ class TelegramChat(models.Model):
 
 
 class ReminderLog(models.Model):
+    """Отметка об отправленном напоминании."""
+
     habit = models.ForeignKey(
         "habits.Habit",
         on_delete=models.CASCADE,

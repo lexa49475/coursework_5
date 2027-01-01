@@ -1,3 +1,5 @@
+"""Периодическая задача отправки напоминаний."""
+
 import logging
 
 from celery import shared_task
@@ -12,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 @shared_task
 def send_habit_reminder():
+    """Отправляет напоминания на текущую минуту и возвращает их количество."""
     now = timezone.localtime()
     today = now.date()
 
@@ -29,9 +32,11 @@ def send_habit_reminder():
     sent = 0
 
     for habit in habits:
+        # Одна отправка в день.
         if ReminderLog.objects.filter(habit=habit, date=today).exists():
             continue
 
+        # Не отправляем раньше, чем закончился период привычки.
         last_log = ReminderLog.objects.filter(habit=habit).order_by("-date").first()
         if last_log and (today - last_log.date).days < habit.periodicity:
             continue
