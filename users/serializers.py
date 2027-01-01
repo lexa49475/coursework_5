@@ -7,11 +7,10 @@ User = get_user_model()
 
 
 class UserSerializer(serializers.ModelSerializer):
-    """Сериализатор регистрации и изменения пользователя."""
+    """Сериализатор регистрации пользователя."""
 
     password = serializers.CharField(
         write_only=True,
-        required=False,
         trim_whitespace=False,
     )
 
@@ -33,31 +32,12 @@ class UserSerializer(serializers.ModelSerializer):
     def validate_email(self, value):
         """Проверяет email без учёта регистра."""
         email = value.lower()
-        queryset = User.objects.filter(email__iexact=email)
-        if self.instance is not None:
-            queryset = queryset.exclude(pk=self.instance.pk)
-        if queryset.exists():
+        if User.objects.filter(email__iexact=email).exists():
             raise serializers.ValidationError(
                 "Пользователь с таким email уже существует."
             )
         return email
 
-    def validate(self, attrs):
-        """Требует пароль при регистрации."""
-        if self.instance is None and not attrs.get("password"):
-            raise serializers.ValidationError(
-                {"password": "Пароль обязателен при регистрации."}
-            )
-        return attrs
-
     def create(self, validated_data):
         password = validated_data.pop("password", None)
         return User.objects.create_user(password=password, **validated_data)
-
-    def update(self, instance, validated_data):
-        password = validated_data.pop("password", None)
-        instance = super().update(instance, validated_data)
-        if password:
-            instance.set_password(password)
-            instance.save()
-        return instance
