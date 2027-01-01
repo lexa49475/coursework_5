@@ -1,3 +1,5 @@
+"""Модель пользователя с авторизацией по email."""
+
 from django.contrib.auth.models import (
     AbstractBaseUser,
     BaseUserManager,
@@ -7,7 +9,7 @@ from django.db import models
 
 
 class UserManager(BaseUserManager):
-    """Создание пользователя по email"""
+    """Создание пользователя по email."""
 
     def create_user(self, email, password=None, **extra_fields):
         if not email:
@@ -27,6 +29,8 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+    """Пользователь с входом по email."""
+
     email = models.EmailField(
         unique=True,
         verbose_name="Email",

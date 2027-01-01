@@ -1,16 +1,12 @@
-from django.contrib.auth import get_user_model
-from rest_framework import permissions, viewsets
+"""API пользователей."""
+
+from rest_framework import mixins, permissions, viewsets
 
 from users.serializers import UserSerializer
 
-User = get_user_model()
 
+class UserViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
+    """Регистрация пользователя."""
 
-class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all()
     serializer_class = UserSerializer
-
-    def get_permissions(self):
-        if self.action == "create":
-            return [permissions.AllowAny()]
-        return [permissions.IsAuthenticated()]
+    permission_classes = [permissions.AllowAny]

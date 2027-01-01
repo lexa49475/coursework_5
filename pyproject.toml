@@ -5,7 +5,7 @@ description = ""
 authors = [
     {name = "Alexey Kirillov", email = "lexa152@gmail.com"}
 ]
-requires-python = "^3.12"
+requires-python = ">=3.12,<4"
 dependencies = [
     "django (>=5.2,<5.3)",
     "djangorestframework (>=3.18.3,<4.0.0)",
@@ -35,7 +35,8 @@ dev = [
     "black (>=26.12.0,<27.0.0)",
     "isort (>=9.0.2,<10.0.0)",
     "flake8 (>=7.5.0,<8.0.0)",
-    "coverage (>=7.18.0,<8.0.0)"
+    "coverage (>=7.18.0,<8.0.0)",
+    "celery-types (>=0.26.0,<0.27.0)"
 ]
 
 [tool.black]
