@@ -11,6 +11,7 @@ from habits.serializers import HabitSerializer
 class HabitViewSet(viewsets.ModelViewSet):
     """CRUD своих привычек и публичный список."""
 
+    queryset = Habit.objects.all()
     serializer_class = HabitSerializer
     permission_classes = [permissions.IsAuthenticated]
 
