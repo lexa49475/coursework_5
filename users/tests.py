@@ -102,42 +102,30 @@ class UserAPITests(APITestCase):
         self.assertEqual(refresh_response.status_code, status.HTTP_200_OK)
         self.assertIn("access", refresh_response.data)
 
-    def test_user_list_requires_authentication(self):
+    def test_user_list_is_not_available(self):
         response = self.client.get("/api/users/")
 
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
 
-    def test_update_user_password(self):
+    def test_user_update_and_delete_are_not_available(self):
         owner = User.objects.create_user(
             email="owner@example.com",
             password="password123",
         )
-        self.client.force_authenticate(user=owner)
-
-        response = self.client.patch(
-            f"/api/users/{owner.id}/",
-            {"password": "new-password123"},
-            format="json",
-        )
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        owner.refresh_from_db()
-        self.assertTrue(owner.check_password("new-password123"))
-
-    def test_update_without_password_keeps_password(self):
-        owner = User.objects.create_user(
-            email="owner@example.com",
+        other = User.objects.create_user(
+            email="other@example.com",
             password="password123",
         )
         self.client.force_authenticate(user=owner)
 
-        response = self.client.patch(
-            f"/api/users/{owner.id}/",
-            {"first_name": "Алексей"},
+        update_response = self.client.patch(
+            f"/api/users/{other.id}/",
+            {"first_name": "Взлом"},
             format="json",
         )
+        delete_response = self.client.delete(f"/api/users/{other.id}/")
 
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        owner.refresh_from_db()
-        self.assertEqual(owner.first_name, "Алексей")
-        self.assertTrue(owner.check_password("password123"))
+        self.assertEqual(update_response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(delete_response.status_code, status.HTTP_404_NOT_FOUND)
+        other.refresh_from_db()
+        self.assertEqual(other.first_name, "")
